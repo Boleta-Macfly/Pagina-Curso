@@ -2,6 +2,9 @@
 [build]
   command = "npm run build"
   publish = "out"
+  # Netlify solo vuelve a publicar si cambia este archivo (ahorra créditos):
+  # los cambios de la web se publican en Cloudflare.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -23,3 +26,13 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+
+# ------------------------------------------------------------
+# La web se mudó a Cloudflare Pages con dominio propio.
+# Netlify solo redirige el link antiguo (afacademy-peru.netlify.app)
+# a https://afacademyperu.com, conservando la ruta.
+[[redirects]]
+  from = "/*"
+  to = "https://afacademyperu.com/:splat"
+  status = 301
+  force = true
