@@ -73,7 +73,7 @@ const commonIncluye = [
   "Material informativo impreso",
   "Material de trabajo",
   "Herramientas de trabajo",
-  "Refrigerio (desayuno, almuerzo, postre y bebidas)",
+  "Refrigerio (desayuno, almuerzo y bebidas)",
   "Ambiente equipado de alto nivel",
 ];
 
