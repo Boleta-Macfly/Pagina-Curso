@@ -18,8 +18,8 @@ export default function Privacidad() {
         <p>
           Los datos que nos envías voluntariamente por WhatsApp (nombre, número y consulta) y, si te inscribes en la
           lista de AF Academy Online, tu nombre y apellido, la ciudad o país desde donde nos escribes y tu número de
-          WhatsApp. Estos últimos se guardan de forma segura en el servicio de formularios de nuestro proveedor de
-          alojamiento web (Netlify).
+          WhatsApp. Estos últimos se guardan en una hoja de cálculo privada de Google (Google Sheets) a la que solo
+          accede el equipo de AF Academy.
         </p>
         <h2>Para qué los usamos</h2>
         <p>

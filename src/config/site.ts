@@ -88,6 +88,13 @@ export const site = {
     cover: "/videos/curso-ceramico-vivencia.jpg",
   },
 
+  /**
+   * Formulario de AF Academy Online: URL de la «aplicación web» de Google Apps Script
+   * que guarda cada registro en el Google Sheets de la academia
+   * (código en scripts/google-sheets/registros.gs). "" = se envía por WhatsApp.
+   */
+  leadsSheetUrl: "",
+
   /** Medios de pago aceptados. */
   paymentMethods: ["Yape", "Plin", "Transferencia bancaria", "Pago link con tarjeta"],
 

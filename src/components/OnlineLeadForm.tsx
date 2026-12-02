@@ -2,18 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { site } from "@/config/site";
 import { openAdvisorChooser } from "@/lib/whatsapp";
 import { IconArrow } from "./Icons";
-
-/** Nombre del formulario en Netlify Forms (debe coincidir con public/__forms.html). */
-export const ONLINE_FORM_NAME = "af-academy-online";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
 /**
  * Lista de interesados en AF Academy Online.
- * Los datos se guardan en Netlify Forms (panel de Netlify → Forms),
- * desde donde se pueden ver, recibir por correo o descargar en CSV.
+ * Los datos se guardan en el Google Sheets de la academia mediante un
+ * Apps Script (ver scripts/google-sheets/registros.gs y site.leadsSheetUrl).
+ * Si no hay URL configurada o falla el envío, se abre WhatsApp con los datos.
  */
 export function OnlineLeadForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -36,19 +35,16 @@ export function OnlineLeadForm() {
 
     setStatus("sending");
     const body = new URLSearchParams();
-    body.set("form-name", ONLINE_FORM_NAME);
     body.set("nombre", nombre);
     body.set("ubicacion", ubicacion);
     body.set("whatsapp", whatsapp);
     body.set("acepto", "Sí");
     body.set("bot-field", String(data.get("bot-field") ?? ""));
     try {
-      const res = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
-      });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!site.leadsSheetUrl) throw new Error("Sin URL de Google Sheets");
+      // Google Apps Script no permite leer la respuesta desde otro dominio (no-cors):
+      // si la petición sale sin error de red, el registro se guardó.
+      await fetch(site.leadsSheetUrl, { method: "POST", mode: "no-cors", body });
       setStatus("sent");
       form.reset();
     } catch {
