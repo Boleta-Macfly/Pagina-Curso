@@ -93,7 +93,7 @@ export const site = {
    * que guarda cada registro en el Google Sheets de la academia
    * (código en scripts/google-sheets/registros.gs). "" = se envía por WhatsApp.
    */
-  leadsSheetUrl: "",
+  leadsSheetUrl: "https://script.google.com/macros/s/AKfycbxY7cP5n2Vwy_dWMlFtA52zDNeSGSbfJRaDv2Ptxhfvm0nITLz0OTrx9fheECiASIC5/exec",
 
   /** Medios de pago aceptados. */
   paymentMethods: ["Yape", "Plin", "Transferencia bancaria", "Pago link con tarjeta"],
