@@ -181,27 +181,20 @@ body {
     visibility: hidden;
   }
 }
-/* Con «reducir movimiento»: versión suave, el logo aparece armado y solo se desvanece. */
+/* La intro de marca se muestra completa en todos los equipos (por decisión de la academia),
+   aunque el sistema tenga «reducir movimiento»: se restauran sus duraciones. */
 @media (prefers-reduced-motion: reduce) {
   .intro {
-    animation: intro-out 0.5s ease 1.3s forwards !important;
+    animation-duration: 0.55s !important;
   }
-  .intro-wing,
-  .intro-letter {
-    opacity: 1;
-    transform: none;
-    animation: intro-fade 0.5s ease forwards !important;
+  .intro-wing {
+    animation-duration: 0.7s !important;
   }
   .intro-line {
-    width: clamp(120px, 20vw, 220px);
-    animation: intro-fade 0.5s ease forwards !important;
+    animation-duration: 0.6s !important;
+  }
+  .intro-letter {
+    animation-duration: 0.75s !important;
   }
 }
-@keyframes intro-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+

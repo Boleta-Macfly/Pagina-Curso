@@ -5,8 +5,6 @@ import { useEffect, useState } from "react";
 export const INTRO_KEY = "afa-intro-vista";
 /** Duración total de la intro en ms (debe coincidir con la animación CSS). */
 export const INTRO_MS = 2600;
-/** Duración de la versión suave (sistemas con «reducir movimiento»). */
-export const INTRO_MS_REDUCED = 1800;
 
 const wingsLeft = [
   "M22 0H38.5L47 19.5H35C28 19.5 23.5 14.5 22 8Z",
@@ -23,7 +21,7 @@ const letters = "AF ACADEMY".split("");
 /**
  * Animación de bienvenida: las alas del logo se ensamblan, las letras
  * "AF ACADEMY" se juntan y la pantalla se desvanece. Se muestra una vez por
- * sesión; con "reducir movimiento" se muestra una versión suave (solo se desvanece). Se renderiza en el servidor
+ * sesión, en todos los equipos. Se renderiza en el servidor
  * para que aparezca desde el primer instante; un script en <head> la oculta
  * si ya se vio.
  */
@@ -38,8 +36,7 @@ export function IntroSplash() {
         sessionStorage.setItem(INTRO_KEY, "1");
       } catch {}
     }
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = setTimeout(() => setDone(true), skip ? 0 : reduce ? INTRO_MS_REDUCED : INTRO_MS);
+    const t = setTimeout(() => setDone(true), skip ? 0 : INTRO_MS);
     return () => clearTimeout(t);
   }, []);
 

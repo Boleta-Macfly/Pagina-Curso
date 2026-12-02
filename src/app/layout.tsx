@@ -57,7 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <link rel="author" href="/humans.txt" />
         {/*
-          1) Omite la intro si ya se vio en esta sesión (con «reducir movimiento» se muestra una versión suave).
+          1) Omite la intro si ya se vio en esta sesión .
           2) Quita los comentarios que el hosting inserta en <head> (p. ej. Netlify):
              React los detecta como diferencias y volvería a dibujar toda la página.
         */}
