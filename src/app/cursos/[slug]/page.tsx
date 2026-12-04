@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/config/site";
-import { bonosOf, courses, getCourse, soles, statusLabel, savingsOf } from "@/content/courses";
+import { bonosOf, courses, getCourse, soles, statusLabel, savingsOf, offerLabelOf } from "@/content/courses";
 import { courseMessage, waProps } from "@/lib/whatsapp";
 import { PageShell } from "@/components/PageShell";
 import { HexLights } from "@/components/HexLights";
@@ -86,7 +86,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
             ))}
             <div className="bg-white p-6 text-black">
               <dt className="text-[11px] font-semibold tracking-[0.2em] text-black/60 uppercase">
-                {soldOut ? "Inscripciones" : c.presalePrice ? "Preventa" : "Inversión"}
+                {soldOut ? "Inscripciones" : c.presalePrice ? offerLabelOf(c) : "Inversión"}
               </dt>
               {soldOut ? (
                 <dd className="font-display mt-1 text-3xl font-extrabold uppercase italic">Cupos agotados</dd>

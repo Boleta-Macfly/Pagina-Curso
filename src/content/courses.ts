@@ -40,8 +40,10 @@ export type Course = {
   location: string;
   /** Precio normal en soles. null = "Consultar". */
   price: number | null;
-  /** Precio de preventa en soles (opcional). */
+  /** Precio con descuento en soles (opcional). Se muestra junto al precio normal tachado. */
   presalePrice: number | null;
+  /** Nombre del precio con descuento (por defecto «Preventa»), p. ej. «Descuento exclusivo». */
+  offerLabel?: string;
   audience: string;
   /** Lo que aprenderás (temario). */
   modules: string[];
@@ -145,7 +147,8 @@ export const courses: Course[] = [
     duration: "2 días",
     location: "San Miguel",
     price: 3300,
-    presalePrice: 2800,
+    presalePrice: 2500,
+    offerLabel: "Descuento exclusivo",
     audience: "",
     modules: [
       "Precortes de manera manual",
@@ -204,7 +207,10 @@ export const courses: Course[] = [
 
 export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
 
-/** Cuánto se ahorra en preventa frente al precio normal (0 si no hay preventa). */
+/** Nombre del precio con descuento del curso. */
+export const offerLabelOf = (c: Course) => c.offerLabel ?? "Preventa";
+
+/** Cuánto se ahorra con el precio con descuento frente al precio normal (0 si no hay descuento). */
 export const savingsOf = (c: Course) => (c.price && c.presalePrice ? c.price - c.presalePrice : 0);
 
 /** Promoción por llevar ambos cursos presenciales. */

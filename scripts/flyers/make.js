@@ -50,8 +50,9 @@ const courses = [
     title: ["Instalación", "de PPF"],
     date: "11 y 12 de diciembre",
     normal: "S/ 3,300",
-    presale: "S/ 2,800",
-    savings: "S/ 500",
+    presale: "S/ 2,500",
+    offer: "Descuento exclusivo",
+    savings: "S/ 800",
     kitValue: "S/ 850",
     hero: "hero-ppf.png",
     kitImg: "kit-ppf.png",
@@ -109,13 +110,13 @@ h1 .o{color:transparent;-webkit-text-stroke:2px #fff}
 </style></head><body>
 <div class="hero"></div>
 <div class="bigmark">${mark}</div>
-<div class="top"><div class="logo">${mark}<span class="d">AF Academy</span></div><div class="pill">Preventa</div></div>
+<div class="top"><div class="logo">${mark}<span class="d">AF Academy</span></div><div class="pill">${c.offer || "Preventa"}</div></div>
 <div class="main">
   <div class="eyebrow">Curso intensivo de detailing</div>
   <h1 class="d">${c.title[0]}<br><span class="o">${c.title[1]}</span></h1>
   <div class="row">
     <div class="box" style="flex:1"><div class="k">Fecha y lugar</div><div class="v d">${c.date}</div><div style="font-size:22px;font-weight:600;margin-top:8px;color:rgba(255,255,255,.75)">San Miguel · 2 días · Presencial</div></div>
-    <div class="price"><div><div class="k">Normal</div><s>${c.normal}</s></div><div><div class="k">Preventa</div><div class="v d">${c.presale}</div><div class="save">Ahorras ${c.savings}</div></div></div>
+    <div class="price"><div><div class="k">Normal</div><s>${c.normal}</s></div><div><div class="k">${c.offer || "Preventa"}</div><div class="v d">${c.presale}</div><div class="save">Ahorras ${c.savings}</div></div></div>
   </div>
   <div class="split"><div class="th">20% teórico</div><div class="pr">80% práctico</div></div>
   <ul class="grid">${c.modules.map((m, i) => `<li><b>${String(i + 1).padStart(2, "0")}</b>${m}</li>`).join("")}</ul>

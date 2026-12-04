@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { bundle, courses, soles, statusLabel, savingsOf } from "@/content/courses";
+import { bundle, courses, soles, statusLabel, savingsOf, offerLabelOf } from "@/content/courses";
 import { courseMessage, waProps } from "@/lib/whatsapp";
 import { INTRO_MS } from "./IntroSplash";
 import { ItemIcon } from "./ItemIcons";
@@ -156,7 +156,7 @@ export function AnnouncementModal() {
                 </div>
                 {c.presalePrice && c.status === "abierto" && (
                   <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm">
-                    <span className="font-display text-xl font-extrabold whitespace-nowrap italic">Preventa {soles(c.presalePrice)}</span>
+                    <span className="font-display text-xl font-extrabold whitespace-nowrap italic">{offerLabelOf(c)} {soles(c.presalePrice)}</span>
                     {c.price && <s className="whitespace-nowrap text-white/60">{soles(c.price)}</s>}
                     {savingsOf(c) > 0 && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap">Ahorras {soles(savingsOf(c))}</span>}
                   </p>

@@ -30,9 +30,9 @@ const sections: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: "Precios de preventa y promociones",
+    title: "Precios con descuento y promociones",
     items: [
-      "Los precios de preventa y la promoción por ambos cursos rigen hasta la fecha indicada por el asesor o hasta agotar cupos.",
+      "Los precios con descuento (preventa o descuento exclusivo) y las promociones rigen hasta la fecha indicada por el asesor o hasta agotar cupos.",
       "Las promociones no son acumulables entre sí.",
     ],
   },

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bonosOf, bundle, courses, getCourse, soles, statusLabel, type Course, savingsOf } from "@/content/courses";
+import { bonosOf, bundle, courses, getCourse, soles, statusLabel, type Course, savingsOf, offerLabelOf } from "@/content/courses";
 import { courseMessage, waProps } from "@/lib/whatsapp";
 import { ItemIcon } from "../ItemIcons";
 import { Reveal } from "../Reveal";
@@ -84,7 +84,7 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
 
       <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-black uppercase">
         {c.status === "abierto" && <span className="size-1.5 animate-pulse rounded-full bg-black" />}
-        {c.presalePrice && c.status === "abierto" ? "Preventa" : statusLabel[c.status]}
+        {c.presalePrice && c.status === "abierto" ? offerLabelOf(c) : statusLabel[c.status]}
       </span>
 
       <h3 className="font-display mt-6 text-4xl leading-none font-extrabold uppercase italic sm:text-5xl">{c.title}</h3>
@@ -188,7 +188,7 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
           )}
           <span>
             <span className="block text-[10px] font-semibold tracking-[0.18em] text-white/50 uppercase">
-              {c.presalePrice ? "Preventa" : "Inversión"}
+              {c.presalePrice ? offerLabelOf(c) : "Inversión"}
             </span>
             <span className="font-display text-4xl font-extrabold whitespace-nowrap italic">
               {c.presalePrice ? soles(c.presalePrice) : c.price ? soles(c.price) : "Consultar"}
