@@ -67,7 +67,11 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
           <Link href="/#cursos" className="text-xs font-semibold tracking-[0.2em] text-white/50 uppercase hover:text-white">
             ← Todos los cursos
           </Link>
-          <p className="mt-10 flex w-fit rounded-full bg-white px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-black uppercase">
+          <p
+            className={`mt-10 flex w-fit rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase ${
+              c.status === "lleno" ? "bg-soldout text-white" : "bg-white text-black"
+            }`}
+          >
             {statusLabel[c.status]}
           </p>
           <h1 className="font-display mt-5 max-w-4xl text-[44px] leading-[0.88] font-extrabold break-words uppercase italic sm:text-8xl">
@@ -89,7 +93,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
                 {soldOut ? "Inscripciones" : c.presalePrice ? offerLabelOf(c) : "Inversión"}
               </dt>
               {soldOut ? (
-                <dd className="font-display mt-1 text-3xl font-extrabold uppercase italic">Cupos agotados</dd>
+                <dd className="font-display mt-1 text-3xl font-extrabold text-soldout uppercase italic">Cupos agotados</dd>
               ) : (
               <>
               <dd className="mt-1 flex items-baseline gap-3">
@@ -253,7 +257,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
             </div>
             ) : (
             <div className="rounded-[28px] bg-ink p-8 text-white">
-              <p className="font-display text-3xl font-extrabold uppercase italic">{soldOut ? "Cupos agotados" : "Reserva tu cupo"}</p>
+              <p className={`font-display text-3xl font-extrabold uppercase italic ${soldOut ? "text-soldout" : ""}`}>{soldOut ? "Cupos agotados" : "Reserva tu cupo"}</p>
               <p className="mt-3 text-sm text-white/60">
                 {soldOut ? (
                   `Se agotaron los cupos para el ${c.dateLabel}. Escríbenos por WhatsApp y te avisamos apenas abramos la próxima fecha.`

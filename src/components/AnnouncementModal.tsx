@@ -139,7 +139,7 @@ export function AnnouncementModal() {
                   </Link>
                 )}
                 <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold tracking-[0.18em] text-white/60 uppercase">
+                <p className={`text-[11px] font-semibold tracking-[0.18em] uppercase ${c.status === "lleno" ? "text-soldout" : "text-white/60"}`}>
                   {statusLabel[c.status]}
                 </p>
                 <h3 className="font-display mt-1 text-2xl font-bold uppercase italic">{c.title}</h3>

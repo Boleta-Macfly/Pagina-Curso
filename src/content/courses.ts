@@ -147,7 +147,7 @@ export const courses: Course[] = [
     duration: "2 días",
     location: "San Miguel",
     price: 3300,
-    presalePrice: 2500,
+    presalePrice: 2600,
     offerLabel: "Descuento exclusivo",
     audience: "",
     modules: [

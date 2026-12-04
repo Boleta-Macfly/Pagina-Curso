@@ -82,7 +82,11 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
         </div>
       )}
 
-      <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-black uppercase">
+      <span
+        className={`inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-[10px] font-bold tracking-[0.2em] uppercase ${
+          c.status === "lleno" ? "bg-soldout text-white" : "bg-white text-black"
+        }`}
+      >
         {c.status === "abierto" && <span className="size-1.5 animate-pulse rounded-full bg-black" />}
         {c.presalePrice && c.status === "abierto" ? offerLabelOf(c) : statusLabel[c.status]}
       </span>
@@ -175,7 +179,7 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
       <div className="mt-auto pt-9">
         {c.status === "lleno" ? (
           <p className="max-w-md text-white/70">
-            <span className="font-display block text-3xl font-extrabold text-white uppercase italic">Cupos agotados</span>
+            <span className="font-display block text-3xl font-extrabold text-soldout uppercase italic">Cupos agotados</span>
             <span className="mt-1 block text-sm">Escríbenos y te avisamos apenas abramos la próxima fecha.</span>
           </p>
         ) : (

@@ -11,6 +11,8 @@
   --color-mute: #8a8a8a;
   --color-mute-2: #5c5c5c;
   --color-wa: #25d366;
+  /* Rojo para «Cupos agotados» */
+  --color-soldout: #e5172f;
 
   --font-display: var(--font-saira), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
