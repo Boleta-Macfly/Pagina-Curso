@@ -85,7 +85,7 @@ export const courses: Course[] = [
     description:
       "Curso intensivo de detailing: aprende el proceso completo, desde la descontaminación y el pulido hasta la aplicación del recubrimiento cerámico, y amplía tus servicios.",
     modality: "Presencial",
-    status: "abierto",
+    status: "lleno",
     dateLabel: "9 y 10 de diciembre",
     startDate: "2026-12-09",
     duration: "2 días",
@@ -214,7 +214,8 @@ const bundlePrice = 3900;
 const bundleNormal = bundleCourses.reduce((t, s) => t + (getCourse(s)?.price ?? 0), 0);
 
 export const bundle = {
-  enabled: true,
+  /** Solo se muestra si todos los cursos del paquete tienen inscripciones abiertas. */
+  enabled: bundleCourses.every((s) => getCourse(s)?.status === "abierto"),
   title: "Lleva ambos cursos",
   courses: bundleCourses,
   price: bundlePrice,

@@ -22,7 +22,12 @@ export function AnnouncementModal() {
   const includes = withIncludes[0]?.includes.filter((it) => withIncludes.every((c) => c.includes.includes(it))) ?? [];
   const upcoming = courses
     .filter((c) => c.featured)
-    .sort((a, b) => (a.startDate ?? "9999").localeCompare(b.startDate ?? "9999"));
+    // Primero los cursos con inscripciones abiertas, luego por fecha.
+    .sort(
+      (a, b) =>
+        Number(b.status === "abierto") - Number(a.status === "abierto") ||
+        (a.startDate ?? "9999").localeCompare(b.startDate ?? "9999"),
+    );
 
   useEffect(() => {
     let seen = false;
@@ -149,7 +154,7 @@ export function AnnouncementModal() {
                   </span>
                   {c.split && <span className="whitespace-nowrap">{c.split.theory}% teórico · {c.split.practice}% práctico</span>}
                 </div>
-                {c.presalePrice && (
+                {c.presalePrice && c.status === "abierto" && (
                   <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm">
                     <span className="font-display text-xl font-extrabold whitespace-nowrap italic">Preventa {soles(c.presalePrice)}</span>
                     {c.price && <s className="whitespace-nowrap text-white/60">{soles(c.price)}</s>}
@@ -158,12 +163,12 @@ export function AnnouncementModal() {
                 )}
                 <div className="mt-4 flex flex-wrap gap-2">
                   <a
-                    {...waProps(courseMessage(c.title, c.dateLabel))}
+                    {...waProps(courseMessage(c.title, c.dateLabel, c.status === "lleno"))}
                     onClick={close}
                     className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold tracking-[0.08em] text-black uppercase transition hover:bg-white/85"
                   >
                     <IconWhatsApp className="size-4" />
-                    {c.status === "abierto" ? "Reservar cupo" : "Avísame"}
+                    {c.status === "abierto" ? "Reservar cupo" : c.status === "lleno" ? "Avísame de la próxima fecha" : "Avísame"}
                   </a>
                   <Link
                     href={`/cursos/${c.slug}`}

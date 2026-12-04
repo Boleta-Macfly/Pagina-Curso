@@ -85,7 +85,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Cuánto cuestan los cursos?",
-    a: "En preventa, Tratamiento Cerámico cuesta S/ 1,300 (precio normal S/ 1,500) e Instalación de PPF S/ 2,800 (precio normal S/ 3,300). Es decir, ahorras S/ 200 en Cerámico y S/ 500 en PPF. Si llevas ambos cursos pagas S/ 3,900 en lugar de S/ 4,800 y ahorras S/ 900.",
+    a: "Instalación de PPF cuesta S/ 2,800 en preventa (precio normal S/ 3,300): ahorras S/ 500. Tratamiento Cerámico (precio normal S/ 1,500) tiene los cupos agotados para diciembre; escríbenos y te avisamos de la próxima fecha.",
   },
   {
     q: "¿Las clases son teóricas o prácticas?",

@@ -84,7 +84,7 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
 
       <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-[10px] font-bold tracking-[0.2em] text-black uppercase">
         {c.status === "abierto" && <span className="size-1.5 animate-pulse rounded-full bg-black" />}
-        {c.presalePrice ? "Preventa" : statusLabel[c.status]}
+        {c.presalePrice && c.status === "abierto" ? "Preventa" : statusLabel[c.status]}
       </span>
 
       <h3 className="font-display mt-6 text-4xl leading-none font-extrabold uppercase italic sm:text-5xl">{c.title}</h3>
@@ -173,6 +173,12 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
       )}
 
       <div className="mt-auto pt-9">
+        {c.status === "lleno" ? (
+          <p className="max-w-md text-white/70">
+            <span className="font-display block text-3xl font-extrabold text-white uppercase italic">Cupos agotados</span>
+            <span className="mt-1 block text-sm">Escríbenos y te avisamos apenas abramos la próxima fecha.</span>
+          </p>
+        ) : (
         <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
           {c.presalePrice && c.price && (
             <span className="whitespace-nowrap text-white/60">
@@ -194,13 +200,14 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
             </span>
           )}
         </div>
+        )}
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
-            {...waProps(courseMessage(c.title, c.dateLabel))}
+            {...waProps(courseMessage(c.title, c.dateLabel, c.status === "lleno"))}
             className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-bold tracking-[0.1em] text-black uppercase transition hover:bg-white/85 active:scale-[0.97]"
           >
             <IconWhatsApp className="size-4" />
-            Reservar mi cupo
+            {c.status === "lleno" ? "Avísame de la próxima fecha" : "Reservar mi cupo"}
           </a>
           <Link
             href={`/cursos/${c.slug}`}

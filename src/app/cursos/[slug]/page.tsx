@@ -42,7 +42,8 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
   const c = getCourse(slug);
   if (!c) notFound();
 
-  const wa = waProps(courseMessage(c.title, c.dateLabel));
+  const soldOut = c.status === "lleno";
+  const wa = waProps(courseMessage(c.title, c.dateLabel, soldOut));
   const facts = [
     { icon: IconCalendar, k: "Fecha", v: c.dateLabel || "Por confirmar" },
     { icon: IconPin, k: "Lugar", v: c.location || c.modality },
@@ -85,8 +86,12 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
             ))}
             <div className="bg-white p-6 text-black">
               <dt className="text-[11px] font-semibold tracking-[0.2em] text-black/60 uppercase">
-                {c.presalePrice ? "Preventa" : "Inversión"}
+                {soldOut ? "Inscripciones" : c.presalePrice ? "Preventa" : "Inversión"}
               </dt>
+              {soldOut ? (
+                <dd className="font-display mt-1 text-3xl font-extrabold uppercase italic">Cupos agotados</dd>
+              ) : (
+              <>
               <dd className="mt-1 flex items-baseline gap-3">
                 <span className="font-display text-3xl font-extrabold italic">
                   {c.presalePrice ? soles(c.presalePrice) : c.price ? soles(c.price) : c.status === "proximamente" ? "Muy pronto" : "Consultar"}
@@ -97,6 +102,8 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
                 <dd className="mt-2 inline-block rounded-full bg-black px-3 py-1 text-[11px] font-bold tracking-[0.1em] text-white uppercase">
                   Ahorras {soles(savingsOf(c))}
                 </dd>
+              )}
+              </>
               )}
             </div>
           </dl>
@@ -246,18 +253,24 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
             </div>
             ) : (
             <div className="rounded-[28px] bg-ink p-8 text-white">
-              <p className="font-display text-3xl font-extrabold uppercase italic">Reserva tu cupo</p>
+              <p className="font-display text-3xl font-extrabold uppercase italic">{soldOut ? "Cupos agotados" : "Reserva tu cupo"}</p>
               <p className="mt-3 text-sm text-white/60">
-                {c.dateLabel ? `${c.dateLabel} · ` : ""}
-                {c.location ? `${site.address.district}, ${site.address.city}` : c.modality}. Escríbenos por WhatsApp y te
-                confirmamos tu inscripción.
+                {soldOut ? (
+                  `Se agotaron los cupos para el ${c.dateLabel}. Escríbenos por WhatsApp y te avisamos apenas abramos la próxima fecha.`
+                ) : (
+                  <>
+                    {c.dateLabel ? `${c.dateLabel} · ` : ""}
+                    {c.location ? `${site.address.district}, ${site.address.city}` : c.modality}. Escríbenos por WhatsApp y te
+                    confirmamos tu inscripción.
+                  </>
+                )}
               </p>
               <a
                 {...wa}
                 className="mt-7 flex items-center justify-center gap-2 rounded-full bg-white py-4 text-sm font-bold tracking-[0.12em] text-black uppercase transition hover:bg-white/85"
               >
                 <IconWhatsApp className="size-5" />
-                Contáctate con un asesor
+                {soldOut ? "Avísame de la próxima fecha" : "Contáctate con un asesor"}
               </a>
               <div className="mt-6 border-t border-white/10 pt-5">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-white/60 uppercase">Medios de pago</p>
