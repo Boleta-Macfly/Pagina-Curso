@@ -10,12 +10,13 @@ import { IconArrow, IconCalendar } from "./Icons";
  * Para cambiarlas, pon las imágenes en /public/hero/ (cada una dura 4 segundos).
  */
 const slides = [
+  { src: "/hero/clase-explicacion.jpg", pos: "50% 55%", alt: "Alumnos escuchando la explicación de Alex en el taller" },
   { src: "/hero/practica-capo.jpg", pos: "50% 62%", alt: "Alumno aplicando recubrimiento cerámico bajo las luces hexagonales" },
-  { src: "/hero/ppf-practica-capo.jpg", pos: "50% 45%", alt: "Alex enseñando a instalar PPF en el capó" },
-  { src: "/hero/practica-techo.jpg", pos: "50% 52%", alt: "Alumno puliendo el techo de un auto" },
-  { src: "/hero/ppf-practica-borde.jpg", pos: "50% 40%", alt: "Alex explicando la instalación de PPF en el borde" },
-  { src: "/hero/practica-pulidora.jpg", pos: "50% 45%", alt: "Alex trabajando con la pulidora" },
-  { src: "/hero/ppf-practica-puerta.jpg", pos: "50% 35%", alt: "Alumnos instalando la lámina de PPF en la puerta" },
+  { src: "/hero/clase-dilucion.jpg", pos: "50% 38%", alt: "Alex explicando la dilución de productos a los alumnos" },
+  { src: "/hero/ppf-practica-capo.jpg", pos: "50% 32%", alt: "Alumnos instalando PPF en el capó con Alex" },
+  { src: "/hero/practica-techo.jpg", pos: "50% 38%", alt: "Alumno puliendo el techo de un auto" },
+  { src: "/hero/ppf-practica-borde.jpg", pos: "50% 28%", alt: "Alex enseñando a los alumnos la instalación de PPF en el borde" },
+  { src: "/hero/ppf-practica-puerta.jpg", pos: "50% 22%", alt: "Alumnos instalando la lámina de PPF en la puerta" },
 ];
 
 export function Hero() {
