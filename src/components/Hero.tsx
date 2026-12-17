@@ -9,14 +9,14 @@ import { IconArrow, IconCalendar } from "./Icons";
  * Fotos de alumnos y Alex aplicando cerámico y PPF que se alternan en la portada.
  * Para cambiarlas, pon las imágenes en /public/hero/ (cada una dura 4 segundos).
  */
-const slides = [
+const slides: { src: string; pos: string; alt: string; portrait?: boolean }[] = [
   { src: "/hero/clase-explicacion.jpg", pos: "50% 55%", alt: "Alumnos escuchando la explicación de Alex en el taller" },
-  { src: "/hero/practica-capo.jpg", pos: "50% 62%", alt: "Alumno aplicando recubrimiento cerámico bajo las luces hexagonales" },
-  { src: "/hero/clase-dilucion.jpg", pos: "50% 38%", alt: "Alex explicando la dilución de productos a los alumnos" },
-  { src: "/hero/ppf-practica-capo.jpg", pos: "50% 32%", alt: "Alumnos instalando PPF en el capó con Alex" },
-  { src: "/hero/practica-techo.jpg", pos: "50% 38%", alt: "Alumno puliendo el techo de un auto" },
-  { src: "/hero/ppf-practica-borde.jpg", pos: "50% 28%", alt: "Alex enseñando a los alumnos la instalación de PPF en el borde" },
-  { src: "/hero/ppf-practica-puerta.jpg", pos: "50% 22%", alt: "Alumnos instalando la lámina de PPF en la puerta" },
+  { portrait: true, src: "/hero/ppf-practica-lamina.jpg", pos: "50% 40%", alt: "Instalando la lámina de PPF sobre el capó" },
+  { portrait: true, src: "/hero/practica-capo.jpg", pos: "50% 62%", alt: "Alumno aplicando recubrimiento cerámico bajo las luces hexagonales" },
+  { portrait: true, src: "/hero/ppf-practica-corte.jpg", pos: "50% 30%", alt: "Corte de PPF con la guía de Alex" },
+  { portrait: true, src: "/hero/clase-dilucion.jpg", pos: "50% 38%", alt: "Alex explicando la dilución de productos a los alumnos" },
+  { portrait: true, src: "/hero/ppf-practica-faro.jpg", pos: "50% 40%", alt: "Alumno instalando PPF en el faro" },
+  { portrait: true, src: "/hero/ppf-practica-interior.jpg", pos: "50% 35%", alt: "Instalación de PPF en el interior del auto" },
 ];
 
 export function Hero() {
@@ -31,14 +31,20 @@ export function Hero() {
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         {slides.map((s, i) => (
           <div key={s.src} className="hero-slide absolute inset-0" style={{ animationDelay: `${i * 4}s` }}>
+            {/* Fotos verticales en PC: fondo desenfocado y la foto completa a la derecha */}
+            {s.portrait && (
+              <Image src={s.src} alt="" fill sizes="100vw" className="hidden scale-110 object-cover blur-2xl brightness-50 lg:block" />
+            )}
             <Image
               src={s.src}
               alt=""
               fill
               priority={i === 0}
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: s.pos }}
+              sizes={s.portrait ? "(min-width: 1024px) 50vw, 100vw" : "100vw"}
+              className={`object-cover [object-position:var(--pos)] ${
+                s.portrait ? "lg:object-contain lg:[object-position:88%_50%]" : ""
+              }`}
+              style={{ "--pos": s.pos } as React.CSSProperties}
             />
           </div>
         ))}
