@@ -65,8 +65,8 @@ export function Header() {
   return (
     <header
       ref={navRef}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        scrolled || open ? "bg-ink/90 backdrop-blur-xl" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-colors duration-500 ${
+        scrolled || open ? "bg-ink/95 backdrop-blur-xl" : "bg-ink"
       }`}
       onMouseLeave={leave}
     >
