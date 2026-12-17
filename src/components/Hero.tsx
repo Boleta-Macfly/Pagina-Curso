@@ -10,13 +10,13 @@ import { IconArrow, IconCalendar } from "./Icons";
  * Para cambiarlas, pon las imágenes en /public/hero/ (cada una dura 4 segundos).
  */
 const slides: { src: string; pos: string; posPc?: string; alt: string }[] = [
-  { src: "/hero/clase-explicacion.jpg", pos: "50% 55%", alt: "Alumnos escuchando la explicación de Alex en el taller" },
-  { src: "/hero/ppf-practica-lamina.jpg", pos: "50% 40%", posPc: "50% 30%", alt: "Instalando la lámina de PPF sobre el capó" },
-  { src: "/hero/practica-capo.jpg", pos: "50% 62%", posPc: "50% 60%", alt: "Alumno aplicando recubrimiento cerámico bajo las luces hexagonales" },
-  { src: "/hero/ppf-practica-corte.jpg", pos: "50% 30%", posPc: "50% 55%", alt: "Corte de PPF con la guía de Alex" },
-  { src: "/hero/clase-dilucion.jpg", pos: "50% 38%", posPc: "50% 28%", alt: "Alex explicando la dilución de productos a los alumnos" },
-  { src: "/hero/ppf-practica-faro.jpg", pos: "50% 40%", posPc: "50% 45%", alt: "Alumno instalando PPF en el faro" },
-  { src: "/hero/ppf-practica-interior.jpg", pos: "50% 35%", posPc: "50% 30%", alt: "Instalación de PPF en el interior del auto" },
+  { src: "/hero/clase-explicacion.jpg", pos: "50% 55%", posPc: "50% 50%", alt: "Alumnos escuchando la explicación de Alex en el taller" },
+  { src: "/hero/ppf-practica-lamina.jpg", pos: "50% 40%", posPc: "50% 45%", alt: "Instalando la lámina de PPF sobre el capó" },
+  { src: "/hero/practica-capo.jpg", pos: "50% 62%", posPc: "50% 50%", alt: "Alumno aplicando recubrimiento cerámico bajo las luces hexagonales" },
+  { src: "/hero/ppf-practica-corte.jpg", pos: "50% 30%", posPc: "50% 28%", alt: "Corte de PPF con la guía de Alex" },
+  { src: "/hero/clase-dilucion.jpg", pos: "50% 38%", posPc: "50% 30%", alt: "Alex explicando la dilución de productos a los alumnos" },
+  { src: "/hero/ppf-practica-faro.jpg", pos: "50% 40%", posPc: "50% 30%", alt: "Alumno instalando PPF en el faro" },
+  { src: "/hero/ppf-practica-interior.jpg", pos: "50% 35%", posPc: "50% 18%", alt: "Instalación de PPF en el interior del auto" },
 ];
 
 export function Hero() {
@@ -29,6 +29,8 @@ export function Hero() {
     <section id="inicio" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink">
       {/* Fondo: fotos del taller con zoom lento */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
+        {/* En PC las fotos ocupan la parte derecha (se ven grandes y sin cortar caras); en celular, toda la pantalla */}
+        <div className="absolute inset-0 lg:left-[40%] lg:[mask-image:linear-gradient(90deg,transparent_0%,black_28%)]">
         {slides.map((s, i) => (
           <div key={s.src} className="hero-slide absolute inset-0" style={{ animationDelay: `${i * 4}s` }}>
             <Image
@@ -36,23 +38,24 @@ export function Hero() {
               alt=""
               fill
               priority={i === 0}
-              sizes="100vw"
+              sizes="(min-width: 1024px) 60vw, 100vw"
               className="object-cover [object-position:var(--pos)] lg:[object-position:var(--pos-pc)]"
               style={{ "--pos": s.pos, "--pos-pc": s.posPc ?? s.pos } as React.CSSProperties}
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_6%,rgba(10,10,10,0.55)_55%,rgba(10,10,10,0.75)_100%)] lg:bg-[linear-gradient(90deg,rgba(10,10,10,0.93)_0%,rgba(10,10,10,0.72)_42%,rgba(10,10,10,0.25)_75%,rgba(10,10,10,0.45)_100%)]" />
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(0deg,#0a0a0a_6%,rgba(10,10,10,0.55)_55%,rgba(10,10,10,0.75)_100%)] lg:bg-[linear-gradient(90deg,rgba(10,10,10,0.6)_0%,rgba(10,10,10,0.15)_45%,rgba(10,10,10,0)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
       </div>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-32 pb-16 sm:px-6 sm:pt-36 lg:px-8 lg:pb-24">
-        <div className="max-w-5xl animate-fade-up">
+        <div className="max-w-5xl animate-fade-up lg:max-w-[600px]">
           <p className="inline-flex items-center gap-3 text-xl font-semibold text-white sm:text-2xl">
             <span className="hero-dot size-2.5 rounded-full bg-[#ff2b2b]" />
             Academia de detailing profesional
           </p>
-          <h1 className="font-display mt-3 text-[46px] leading-[0.9] font-extrabold tracking-[-0.01em] uppercase italic sm:text-[76px] lg:text-[88px]">
+          <h1 className="font-display mt-3 text-[46px] leading-[0.9] font-extrabold tracking-[-0.01em] uppercase italic sm:text-[76px] lg:text-[80px]">
             Aprende PPF
             <br />y cerámico
             <br />

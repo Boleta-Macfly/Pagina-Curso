@@ -7,7 +7,7 @@ import sharp from "sharp";
 const PUBLIC = path.resolve("public");
 const OUT = path.join(PUBLIC, "_img");
 // Deben coincidir con images.deviceSizes + images.imageSizes de next.config.ts
-export const WIDTHS = [128, 256, 384, 640, 828, 1080, 1600];
+export const WIDTHS = [128, 256, 384, 640, 828, 1080, 1600, 1920, 2560];
 
 async function* walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -27,7 +27,9 @@ for await (const file of walk(PUBLIC)) {
       if ((await stat(dest)).mtimeMs >= (await stat(file)).mtimeMs) continue;
     } catch {}
     await mkdir(path.dirname(dest), { recursive: true });
-    await sharp(file).resize({ width: w, withoutEnlargement: true }).webp({ quality: 85 }).toFile(dest);
+    // Fotos de la portada a pantalla completa: más calidad.
+    const quality = rel.startsWith(`hero${path.sep}`) ? 90 : 85;
+    await sharp(file).resize({ width: w, withoutEnlargement: true }).webp({ quality, smartSubsample: true }).toFile(dest);
     count++;
   }
 }

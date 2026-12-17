@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/imageLoader.ts",
     // Deben coincidir con WIDTHS de scripts/optimize-images.mjs
-    deviceSizes: [640, 828, 1080, 1600],
+    deviceSizes: [640, 828, 1080, 1600, 1920, 2560],
     imageSizes: [128, 256, 384],
   },
   turbopack: {
