@@ -51,11 +51,7 @@ export function Hero() {
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-32 pb-16 sm:px-6 sm:pt-36 lg:px-8 lg:pb-24">
         <div className="max-w-5xl animate-fade-up lg:max-w-[600px]">
-          <p className="inline-flex items-center gap-3 text-xl font-semibold text-white sm:text-2xl">
-            <span className="hero-dot size-2.5 rounded-full bg-[#ff2b2b]" />
-            Academia de detailing profesional
-          </p>
-          <h1 className="font-display mt-3 text-[46px] leading-[0.9] font-extrabold tracking-[-0.01em] uppercase italic sm:text-[76px] lg:text-[80px]">
+          <h1 className="font-display text-[46px] leading-[0.9] font-extrabold tracking-[-0.01em] uppercase italic sm:text-[76px] lg:text-[80px]">
             Aprende PPF
             <br />y cerámico
             <br />
