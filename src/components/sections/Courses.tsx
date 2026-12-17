@@ -182,7 +182,7 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
             <span className={`font-display block text-3xl font-extrabold uppercase italic ${c.status === "lleno" ? "text-soldout" : "text-white"}`}>
               {statusLabel[c.status]}
             </span>
-            <span className="mt-1 block text-sm">Escríbenos y te avisamos apenas abramos la próxima fecha.</span>
+            <span className="mt-1 block text-sm">{c.status === "por-anunciar" && c.location ? "Pre-reserva tu cupo sin pagar y te avisamos primero cuando abramos la próxima fecha." : "Escríbenos y te avisamos apenas abramos la próxima fecha."}</span>
           </p>
         ) : (
         <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
@@ -208,6 +208,15 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
         </div>
         )}
         <div className="mt-6 flex flex-wrap items-center gap-3">
+          {isWaitlist(c) && c.location ? (
+            <Link
+              href={`/?curso=${c.slug}#prereserva`}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-bold tracking-[0.1em] text-black uppercase transition hover:bg-white/85 active:scale-[0.97]"
+            >
+              Pre-reserva tu cupo
+              <IconArrow className="size-3.5" />
+            </Link>
+          ) : (
           <a
             {...waProps(courseMessage(c.title, c.dateLabel, isWaitlist(c)))}
             className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-bold tracking-[0.1em] text-black uppercase transition hover:bg-white/85 active:scale-[0.97]"
@@ -215,6 +224,7 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
             <IconWhatsApp className="size-4" />
             {isWaitlist(c) ? "Avísame de la próxima fecha" : "Reservar mi cupo"}
           </a>
+          )}
           <Link
             href={`/cursos/${c.slug}`}
             className="group/l inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-xs font-bold tracking-[0.1em] uppercase transition hover:border-white"

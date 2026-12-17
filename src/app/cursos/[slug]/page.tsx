@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/config/site";
+import { PreReserveForm } from "@/components/PreReserveForm";
 import { bonosOf, courses, getCourse, soles, statusLabel, savingsOf, offerLabelOf, isWaitlist } from "@/content/courses";
 import { courseMessage, waProps } from "@/lib/whatsapp";
 import { PageShell } from "@/components/PageShell";
@@ -257,6 +258,18 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
                 Ver cursos disponibles
                 <IconArrow className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
+            </div>
+            ) : waitlist && c.location ? (
+            <div id="prereserva" className="scroll-mt-28 space-y-3">
+              <div className="rounded-[28px] bg-ink text-white">
+                <PreReserveForm course={c.title} />
+              </div>
+              <p className="px-2 text-center text-sm text-black/60">
+                ¿Prefieres hablar con un asesor?{" "}
+                <a {...wa} className="font-semibold text-black underline underline-offset-2">
+                  Escríbenos por WhatsApp
+                </a>
+              </p>
             </div>
             ) : (
             <div className="rounded-[28px] bg-ink p-8 text-white">

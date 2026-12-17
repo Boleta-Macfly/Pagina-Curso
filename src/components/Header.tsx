@@ -11,6 +11,9 @@ import { IconArrow, IconCap, IconChevron, IconClose, IconMenu } from "./Icons";
 
 type MenuKey = "cursos" | "marcas" | null;
 
+/** Sin cursos con inscripciones abiertas, «Inscríbete» lleva a la pre-reserva. */
+const anyOpen = courses.some((c) => c.status === "abierto");
+
 const links = [
   { href: "/#videos", label: "Videos" },
   { href: "/#sobre-alex", label: "Sobre Alex" },
@@ -111,12 +114,21 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          {anyOpen ? (
           <a
             {...waProps()}
             className="hidden rounded-full bg-white px-5 py-2.5 text-[13px] font-bold tracking-[0.1em] text-black uppercase transition hover:bg-white/85 active:scale-[0.97] sm:inline-flex"
           >
             Inscríbete
           </a>
+          ) : (
+          <Link
+            href="/#prereserva"
+            className="hidden rounded-full bg-white px-5 py-2.5 text-[13px] font-bold tracking-[0.1em] text-black uppercase transition hover:bg-white/85 active:scale-[0.97] sm:inline-flex"
+          >
+            Pre-reserva
+          </Link>
+          )}
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-white/15 lg:hidden"
@@ -253,12 +265,22 @@ export function Header() {
               {l.label}
             </Link>
           ))}
+          {anyOpen ? (
           <a
             {...waProps()}
             className="mt-8 flex justify-center rounded-full bg-white py-4 font-bold tracking-[0.1em] text-black uppercase"
           >
             Inscríbete ahora
           </a>
+          ) : (
+          <Link
+            href="/#prereserva"
+            onClick={() => setMobile(false)}
+            className="mt-8 flex justify-center rounded-full bg-white py-4 font-bold tracking-[0.1em] text-black uppercase"
+          >
+            Pre-reserva tu cupo
+          </Link>
+          )}
         </div>
       </div>
     </header>

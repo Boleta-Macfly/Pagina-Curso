@@ -45,13 +45,23 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
+            {next ? (
             <a
-              {...waProps(next ? courseMessage(next.title, next.dateLabel) : undefined)}
+              {...waProps(courseMessage(next.title, next.dateLabel))}
               className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-bold tracking-[0.12em] text-black uppercase transition hover:bg-white/85 active:scale-[0.98]"
             >
               Inscríbete ahora
               <IconArrow className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
+            ) : (
+            <Link
+              href="/#prereserva"
+              className="group inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-bold tracking-[0.12em] text-black uppercase transition hover:bg-white/85 active:scale-[0.98]"
+            >
+              Pre-reserva tu cupo
+              <IconArrow className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            )}
             <Link
               href="/#cursos"
               className="inline-flex items-center gap-3 rounded-full border border-white/25 px-7 py-4 text-sm font-bold tracking-[0.12em] uppercase transition hover:border-white hover:bg-white/5"

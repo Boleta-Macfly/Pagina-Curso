@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { About } from "@/components/sections/About";
 import { Contact, Faq, Footer, OnlineSoon, Testimonials, WhatsAppFloat } from "@/components/sections/Closing";
 import { Courses } from "@/components/sections/Courses";
+import { PreReserve } from "@/components/sections/PreReserve";
 import { StudentsTeaser } from "@/components/sections/StudentsTeaser";
 import { Videos } from "@/components/sections/Videos";
 
@@ -39,6 +40,7 @@ export default function Home() {
       <main>
         <Hero />
         <Courses />
+        <PreReserve />
         <StudentsTeaser />
         <About />
         <Videos />
