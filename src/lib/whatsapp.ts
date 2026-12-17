@@ -41,7 +41,7 @@ export function openAdvisorChooser(template: string) {
 
 export function courseMessage(courseTitle: string, dateLabel?: string, soldOut = false) {
   if (soldOut)
-    return `¡Hola, {asesor}! Vi en la página de AF Academy que se agotaron los cupos del curso de ${courseTitle}. Quiero que me avisen de la próxima fecha.`;
+    return `¡Hola, {asesor}! Vengo de la página de AF Academy y me interesa el curso de ${courseTitle}. Quiero que me avisen cuando abran la próxima fecha.`;
   const when = dateLabel ? ` (${dateLabel})` : "";
   return `¡Hola, {asesor}! Vengo de la página de AF Academy y me interesa el curso de ${courseTitle}${when}. ¿Me puedes asesorar?`;
 }

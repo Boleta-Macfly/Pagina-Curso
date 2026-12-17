@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { bonosOf, bundle, courses, getCourse, soles, statusLabel, type Course, savingsOf, offerLabelOf } from "@/content/courses";
+import { bonosOf, bundle, courses, getCourse, soles, statusLabel, type Course, savingsOf, offerLabelOf, isWaitlist } from "@/content/courses";
 import { courseMessage, waProps } from "@/lib/whatsapp";
 import { ItemIcon } from "../ItemIcons";
 import { Reveal } from "../Reveal";
@@ -177,9 +177,11 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
       )}
 
       <div className="mt-auto pt-9">
-        {c.status === "lleno" ? (
+        {isWaitlist(c) ? (
           <p className="max-w-md text-white/70">
-            <span className="font-display block text-3xl font-extrabold text-soldout uppercase italic">Cupos agotados</span>
+            <span className={`font-display block text-3xl font-extrabold uppercase italic ${c.status === "lleno" ? "text-soldout" : "text-white"}`}>
+              {statusLabel[c.status]}
+            </span>
             <span className="mt-1 block text-sm">Escríbenos y te avisamos apenas abramos la próxima fecha.</span>
           </p>
         ) : (
@@ -207,11 +209,11 @@ function CourseCard({ course: c, index }: { course: Course; index: number }) {
         )}
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
-            {...waProps(courseMessage(c.title, c.dateLabel, c.status === "lleno"))}
+            {...waProps(courseMessage(c.title, c.dateLabel, isWaitlist(c)))}
             className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-bold tracking-[0.1em] text-black uppercase transition hover:bg-white/85 active:scale-[0.97]"
           >
             <IconWhatsApp className="size-4" />
-            {c.status === "lleno" ? "Avísame de la próxima fecha" : "Reservar mi cupo"}
+            {isWaitlist(c) ? "Avísame de la próxima fecha" : "Reservar mi cupo"}
           </a>
           <Link
             href={`/cursos/${c.slug}`}

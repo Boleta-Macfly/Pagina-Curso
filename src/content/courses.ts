@@ -9,7 +9,7 @@
  */
 
 export type Modality = "Presencial" | "Online" | "Híbrido";
-export type CourseStatus = "abierto" | "proximamente" | "lleno";
+export type CourseStatus = "abierto" | "proximamente" | "lleno" | "por-anunciar";
 
 export type Kit = {
   title: string;
@@ -87,13 +87,13 @@ export const courses: Course[] = [
     description:
       "Curso intensivo de detailing: aprende el proceso completo, desde la descontaminación y el pulido hasta la aplicación del recubrimiento cerámico, y amplía tus servicios.",
     modality: "Presencial",
-    status: "lleno",
-    dateLabel: "9 y 10 de diciembre",
-    startDate: "2026-12-09",
+    status: "por-anunciar",
+    dateLabel: "",
+    startDate: null,
     duration: "2 días",
     location: "San Miguel",
     price: 1500,
-    presalePrice: 1300,
+    presalePrice: null,
     audience: "",
     modules: [
       "Distinguir los distintos pH de shampoos",
@@ -141,14 +141,13 @@ export const courses: Course[] = [
     description:
       "Curso intensivo de instalación de Paint Protection Film: precortes a mano y con plotter, manejo del software e instalación en piezas complejas, interior y exterior.",
     modality: "Presencial",
-    status: "abierto",
-    dateLabel: "11 y 12 de diciembre",
-    startDate: "2026-12-11",
+    status: "por-anunciar",
+    dateLabel: "",
+    startDate: null,
     duration: "2 días",
     location: "San Miguel",
     price: 3300,
-    presalePrice: 2600,
-    offerLabel: "Descuento exclusivo",
+    presalePrice: null,
     audience: "",
     modules: [
       "Precortes de manera manual",
@@ -207,6 +206,9 @@ export const courses: Course[] = [
 
 export const getCourse = (slug: string) => courses.find((c) => c.slug === slug);
 
+/** Cursos sin inscripción abierta: agotados o con la próxima fecha por anunciar. Muestran «Avísame». */
+export const isWaitlist = (c: Course) => c.status === "lleno" || c.status === "por-anunciar";
+
 /** Nombre del precio con descuento del curso. */
 export const offerLabelOf = (c: Course) => c.offerLabel ?? "Preventa";
 
@@ -238,6 +240,7 @@ export const statusLabel: Record<CourseStatus, string> = {
   abierto: "Inscripciones abiertas",
   proximamente: "Próximamente",
   lleno: "Cupos agotados",
+  "por-anunciar": "Próxima fecha por anunciar",
 };
 
 export const soles = (n: number) => `S/ ${n.toLocaleString("es-PE")}`;

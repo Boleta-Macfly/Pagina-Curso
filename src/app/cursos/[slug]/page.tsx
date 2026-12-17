@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/config/site";
-import { bonosOf, courses, getCourse, soles, statusLabel, savingsOf, offerLabelOf } from "@/content/courses";
+import { bonosOf, courses, getCourse, soles, statusLabel, savingsOf, offerLabelOf, isWaitlist } from "@/content/courses";
 import { courseMessage, waProps } from "@/lib/whatsapp";
 import { PageShell } from "@/components/PageShell";
 import { HexLights } from "@/components/HexLights";
@@ -43,7 +43,8 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
   if (!c) notFound();
 
   const soldOut = c.status === "lleno";
-  const wa = waProps(courseMessage(c.title, c.dateLabel, soldOut));
+  const waitlist = isWaitlist(c);
+  const wa = waProps(courseMessage(c.title, c.dateLabel, waitlist));
   const facts = [
     { icon: IconCalendar, k: "Fecha", v: c.dateLabel || "Por confirmar" },
     { icon: IconPin, k: "Lugar", v: c.location || c.modality },
@@ -90,10 +91,12 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
             ))}
             <div className="bg-white p-6 text-black">
               <dt className="text-[11px] font-semibold tracking-[0.2em] text-black/60 uppercase">
-                {soldOut ? "Inscripciones" : c.presalePrice ? offerLabelOf(c) : "Inversión"}
+                {waitlist ? "Inscripciones" : c.presalePrice ? offerLabelOf(c) : "Inversión"}
               </dt>
-              {soldOut ? (
-                <dd className="font-display mt-1 text-3xl font-extrabold text-soldout uppercase italic">Cupos agotados</dd>
+              {waitlist ? (
+                <dd className={`font-display mt-1 text-3xl font-extrabold uppercase italic ${soldOut ? "text-soldout" : ""}`}>
+                  {soldOut ? "Cupos agotados" : "Próxima fecha"}
+                </dd>
               ) : (
               <>
               <dd className="mt-1 flex items-baseline gap-3">
@@ -257,10 +260,14 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
             </div>
             ) : (
             <div className="rounded-[28px] bg-ink p-8 text-white">
-              <p className={`font-display text-3xl font-extrabold uppercase italic ${soldOut ? "text-soldout" : ""}`}>{soldOut ? "Cupos agotados" : "Reserva tu cupo"}</p>
+              <p className={`font-display text-3xl font-extrabold uppercase italic ${soldOut ? "text-soldout" : ""}`}>
+                {soldOut ? "Cupos agotados" : waitlist ? "Próxima fecha" : "Reserva tu cupo"}
+              </p>
               <p className="mt-3 text-sm text-white/60">
                 {soldOut ? (
                   `Se agotaron los cupos para el ${c.dateLabel}. Escríbenos por WhatsApp y te avisamos apenas abramos la próxima fecha.`
+                ) : waitlist ? (
+                  "Pronto anunciaremos la próxima fecha. Escríbenos por WhatsApp y te avisamos apenas abramos inscripciones."
                 ) : (
                   <>
                     {c.dateLabel ? `${c.dateLabel} · ` : ""}
@@ -274,7 +281,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
                 className="mt-7 flex items-center justify-center gap-2 rounded-full bg-white py-4 text-sm font-bold tracking-[0.12em] text-black uppercase transition hover:bg-white/85"
               >
                 <IconWhatsApp className="size-5" />
-                {soldOut ? "Avísame de la próxima fecha" : "Contáctate con un asesor"}
+                {waitlist ? "Avísame de la próxima fecha" : "Contáctate con un asesor"}
               </a>
               <div className="mt-6 border-t border-white/10 pt-5">
                 <p className="text-[10px] font-semibold tracking-[0.2em] text-white/60 uppercase">Medios de pago</p>

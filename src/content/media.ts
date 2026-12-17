@@ -85,7 +85,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Cuánto cuestan los cursos?",
-    a: "Instalación de PPF tiene un descuento exclusivo: S/ 2,600 (precio normal S/ 3,300), ahorras S/ 700. Tratamiento Cerámico (precio normal S/ 1,500) tiene los cupos agotados para diciembre; escríbenos y te avisamos de la próxima fecha.",
+    a: "El precio regular de Tratamiento Cerámico es S/ 1,500 y el de Instalación de PPF, S/ 3,300. Cuando abramos nuevas fechas anunciaremos precios de preventa y promociones: escríbenos y te avisamos primero.",
   },
   {
     q: "¿Las clases son teóricas o prácticas?",

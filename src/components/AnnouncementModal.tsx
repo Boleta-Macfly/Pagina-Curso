@@ -21,7 +21,7 @@ export function AnnouncementModal() {
   const withIncludes = courses.filter((c) => c.includes.length);
   const includes = withIncludes[0]?.includes.filter((it) => withIncludes.every((c) => c.includes.includes(it))) ?? [];
   const upcoming = courses
-    .filter((c) => c.featured)
+    .filter((c) => c.featured && c.status === "abierto")
     // Primero los cursos con inscripciones abiertas, luego por fecha.
     .sort(
       (a, b) =>
