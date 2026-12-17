@@ -354,7 +354,7 @@ export default async function CoursePage({ params }: PageProps<"/cursos/[slug]">
                   },
                 }
               : {}),
-            ...(c.presalePrice || c.price
+            ...(!waitlist && (c.presalePrice || c.price)
               ? { offers: { "@type": "Offer", price: c.presalePrice ?? c.price, priceCurrency: "PEN", category: "Paid" } }
               : {}),
           }),

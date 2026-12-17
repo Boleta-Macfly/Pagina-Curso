@@ -85,7 +85,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "¿Cuánto cuestan los cursos?",
-    a: "El precio regular de Tratamiento Cerámico es S/ 1,500 y el de Instalación de PPF, S/ 3,300. Cuando abramos nuevas fechas anunciaremos precios de preventa y promociones: escríbenos y te avisamos primero.",
+    a: "Los precios y promociones se anuncian junto con cada nueva fecha. Escríbenos por WhatsApp y te avisamos primero cuando abramos inscripciones.",
   },
   {
     q: "¿Las clases son teóricas o prácticas?",
