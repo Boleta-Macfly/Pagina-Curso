@@ -200,3 +200,28 @@ body {
   }
 }
 
+
+/* ---------- Portada: fotos del taller que se van alternando (como un video) ---------- */
+.hero-slide {
+  opacity: 0;
+  animation:
+    hero-fade 24s infinite,
+    hero-zoom 24s infinite;
+}
+@keyframes hero-fade {
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  16.7% { opacity: 1; }
+  21% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes hero-zoom {
+  0% { transform: scale(1.04); }
+  21% { transform: scale(1.15); }
+  100% { transform: scale(1.15); }
+}
+.hero-dot { box-shadow: 0 0 0 4px rgb(255 43 43 / 0.25); animation: hero-dot 1.6s infinite; }
+@keyframes hero-dot { 50% { box-shadow: 0 0 0 8px rgb(255 43 43 / 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation-duration: 24s !important; animation-name: hero-fade !important; }
+}
