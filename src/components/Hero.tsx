@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/config/site";
 import { courses } from "@/content/courses";
 import { courseMessage, waProps } from "@/lib/whatsapp";
 import { HeroVideoButton } from "./HeroVideoButton";
@@ -48,12 +47,10 @@ export function Hero() {
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pt-32 pb-16 sm:px-6 sm:pt-36 lg:px-8 lg:pb-24">
         <div className="max-w-5xl animate-fade-up">
-          <p className="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.28em] text-white/75 uppercase">
-            <span className="hero-dot size-2 rounded-full bg-[#ff2b2b]" />
-            {site.coach.roles[2]}
+          <p className="inline-flex items-center gap-3 text-xl font-semibold text-white sm:text-2xl">
+            <span className="hero-dot size-2.5 rounded-full bg-[#ff2b2b]" />
+            Academia de detailing profesional
           </p>
-
-          <p className="mt-6 text-xl font-semibold text-white sm:text-2xl">Academia de detailing profesional</p>
           <h1 className="font-display mt-3 text-[46px] leading-[0.9] font-extrabold tracking-[-0.01em] uppercase italic sm:text-[76px] lg:text-[88px]">
             Aprende PPF
             <br />y cerámico
@@ -62,8 +59,7 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-            Cursos presenciales 80% prácticos con Alex, CEO de AF Detailing y Trainer Oficial Feynlab Perú. Desde cero o para
-            perfeccionar tu técnica.
+            Cursos presenciales 80% prácticos con Alex, CEO de AF Detailing. Desde cero o para perfeccionar tu técnica.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
