@@ -38,7 +38,7 @@ export function Hero() {
               alt=""
               fill
               priority={i === 0}
-              sizes="(min-width: 1024px) 60vw, 100vw"
+              sizes={i === 0 ? "(min-width: 1024px) 60vw, 250vw" : "(min-width: 1024px) 60vw, 100vw"}
               className="object-cover [object-position:var(--pos)] lg:[object-position:var(--pos-pc)]"
               style={{ "--pos": s.pos, "--pos-pc": s.posPc ?? s.pos } as React.CSSProperties}
             />
